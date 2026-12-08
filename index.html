@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>OatMods โอ๊ตมอด</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="OatMods โอ๊ตมอด ดาวน์โหลดมอด Minecraft Bedrock (MCPE add-on)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#14110d;--card:#201a13;--ink:#f4ecde;--mute:#b9ac95;--gold:#f2b632;--gold2:#c9861a;--cyan:#52d6f0;--line:#3a2f20;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6efe2;--card:#fffaf0;--ink:#2a2116;--mute:#6f6150;--line:#e3d5bb;--gold2:#a8690a}}
+:root[data-theme="light"]{--bg:#f6efe2;--card:#fffaf0;--ink:#2a2116;--mute:#6f6150;--line:#e3d5bb;--gold2:#a8690a}
+:root[data-theme="dark"]{--bg:#14110d;--card:#201a13;--ink:#f4ecde;--mute:#b9ac95;--line:#3a2f20}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Kanit,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.hero img,.cover img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:20px}
+h2{margin:.2em 0 .1em;font-size:1.6rem;font-weight:800;color:var(--gold)}
+h3{margin:1.2em 0 .4em;font-size:1.05rem;color:var(--cyan)}
+p{margin:.4em 0;color:var(--mute)}
+ul,ol{margin:.3em 0;padding-left:1.3em;color:var(--ink)}
+li{margin:.25em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tags span{font-size:.8rem;padding:2px 10px;border-radius:99px;border:1px solid var(--gold2);color:var(--gold)}
+button,.btn{font:inherit;font-weight:800;font-size:1.1rem;width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;color:#2a1a00;background:linear-gradient(var(--gold),var(--gold2));box-shadow:0 4px 0 #7a4d08;cursor:pointer}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a4d08}
+button[disabled]{opacity:.6;cursor:default}
+.note{font-size:.85rem;margin-top:8px}
+#msg{min-height:1.4em;font-size:.9rem;color:var(--cyan);margin-top:8px}
+a.btn{display:block;text-align:center;text-decoration:none}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:24px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero"><img alt="OatMods โอ๊ตมอด" src="banner.jpg"></div>
+<div id="mods"></div>
+<footer>OatMods · โอ๊ตมอด</footer>
+</div>
+<script>
+/* ===== เพิ่มมอดใหม่: คัดลอกก้อน { ... } แล้วแก้ข้อมูล ===== */
+const MODS=[
+ {
+  name:"ThaiTanus",
+  cover:"thaitanus.jpg",
+  tags:["Minecraft Bedrock","Add-on","Monster","มวยไทย"],
+  desc:"ก็อดซิลล่านักมวยไทยตัวยักษ์ ที่ต่อยจริง ศอกจริง เข่าจริง พร้อมแอนิเมชันท่ามวยครบชุด",
+  features:["ไหว้ครู, หมัดแย็บ, ศอกกลับ, ศอกสายฟ้า","เข่าลอย, คลินช์, ซูเพล็กซ์, ดรอปคิก","อัปเปอร์คัต, เตะถล่มตึก, ชุดโจมตี 8 อวัยวะ และท่าไม้ตาย"],
+  steps:["กดปุ่มดาวน์โหลดด้านล่าง","แตะไฟล์ .mcaddon เพื่อเปิดด้วย Minecraft ให้นำเข้าอัตโนมัติ","สร้างโลกใหม่ เปิดทั้ง Resource Pack และ Behavior Pack","ใช้ไข่เสกมอนสเตอร์"],
+  file:"Muaythaizilla_v1_0_10.mcaddon",
+  note:"รองรับ Minecraft Bedrock 1.21 ขึ้นไป"
+ }
+];
+const root=document.getElementById("mods");
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+for(const m of MODS){
+  const c=el("section","card");
+  const cv=el("div","cover"),im=el("img");im.src=m.cover;im.alt=m.name;cv.append(im);c.append(cv);
+  c.append(el("h2",null,m.name));
+  const tg=el("div","tags");m.tags.forEach(t=>tg.append(el("span",null,t)));c.append(tg);
+  c.append(el("p",null,m.desc));
+  c.append(el("h3",null,"ท่าไม้เด็ด"));
+  const ul=el("ul");m.features.forEach(f=>ul.append(el("li",null,f)));c.append(ul);
+  c.append(el("h3",null,"วิธีติดตั้ง"));
+  const ol=el("ol");m.steps.forEach(s=>ol.append(el("li",null,s)));c.append(ol);
+  const a=el("a","btn","ดาวน์โหลด "+m.name);a.href=m.file;a.setAttribute("download","");c.append(a);
+  c.append(el("p","note",m.note));
+  root.append(c);
+}
+</script>
+</body>
+</html>
